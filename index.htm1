@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For MY SPECIAL ONE 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.container{
+  padding:20px;
+}
+
+img.card{
+  width:90%;
+  max-width:420px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  margin-top:20px;
+}
+
+.note{
+  margin-top:20px;
+  font-size:18px;
+}
+
+button{
+  padding:12px 28px;
+  margin:12px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  position:relative;
+}
+
+.yes{ background:#ff4d6d; color:white; }
+.no{ background:white; color:#333; position:absolute; }
+
+#result{
+  margin-top:25px;
+  display:none;
+}
+
+.emoji{
+  font-size:34px;
+  animation:float 2s infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <img src="card.png" class="card">
+
+  <div class="note">
+    <p>
+      <b>Hey Special One 💕</b><br><br>
+      You make my world brighter in ways I didn’t know were possible.  
+      Your smile, your beautiful heart, and your love mean more to me than words can say.  
+      I’m so grateful to have you in my life.
+    </p>
+  </div>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button class="yes" onclick="yes()">YES 💖</button>
+  <button id="noBtn" class="no">NO 🙈</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+// NO button runs away
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function moveButton(){
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// YES action
+function yes(){
+  const r = document.getElementById("result");
+  r.style.display = "block";
+  r.innerHTML = `
+    <h2>YAAAY Jessy!!! 🥰💞</h2>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" style="width:260px;border-radius:15px;">
+    <div>
+      <span class="emoji">💖</span>
+      <span class="emoji">💘</span>
+      <span class="emoji">😍</span>
+      <span class="emoji">❤️</span>
+    </div>
+    <p>You just made my heart do a happy dance 💃</p>
+  `;
+
+  // Play music AFTER celebration
+  setTimeout(() => {
+    window.open("https://www.youtube.com/watch?v=2Vv-BfVoq4g", "_blank");
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
